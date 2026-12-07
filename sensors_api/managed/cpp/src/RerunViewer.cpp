@@ -123,7 +123,7 @@ void RerunViewer::updateLidar(const std::string& id, sl::Mat& point_cloud, sl::M
         rerun::Image(
             rerun::Collection<uint8_t>::borrow(buf.img_data.data(), img_size),
             rerun::WidthHeight(intensity_img.getWidth(), intensity_img.getHeight()),
-            rerun::datatypes::ColorModel::RGBA
+            rerun::ColorModel::RGBA
         )
     );
 }
@@ -161,7 +161,7 @@ void RerunViewer::updateZed(const std::string& id, sl::Mat& image, sl::Mat* poin
                 rerun::Image(
                     rerun::Collection<uint8_t>::borrow(buf.img_data.data(), img_size),
                     rerun::WidthHeight(image.getWidth(), image.getHeight()),
-                    rerun::datatypes::ColorModel::BGRA
+                    rerun::ColorModel::BGRA
                 )
             );
         } else if (channels == 3) {
@@ -184,7 +184,7 @@ void RerunViewer::updateZed(const std::string& id, sl::Mat& image, sl::Mat* poin
                 rerun::Image(
                     rerun::Collection<uint8_t>::borrow(buf.img_data.data(), img_size),
                     rerun::WidthHeight(image.getWidth(), image.getHeight()),
-                    rerun::datatypes::ColorModel::BGRA
+                    rerun::ColorModel::BGRA
                 )
             );
         }
@@ -251,7 +251,7 @@ void RerunViewer::updateZedOne(const std::string& id, sl::Mat& image) {
                 rerun::Image(
                     rerun::Collection<uint8_t>::borrow(buf.img_data.data(), img_size),
                     rerun::WidthHeight(image.getWidth(), image.getHeight()),
-                    rerun::datatypes::ColorModel::BGRA
+                    rerun::ColorModel::BGRA
                 )
             );
         } else if (channels == 3) {
@@ -274,7 +274,7 @@ void RerunViewer::updateZedOne(const std::string& id, sl::Mat& image) {
                 rerun::Image(
                     rerun::Collection<uint8_t>::borrow(buf.img_data.data(), img_size),
                     rerun::WidthHeight(image.getWidth(), image.getHeight()),
-                    rerun::datatypes::ColorModel::BGRA
+                    rerun::ColorModel::BGRA
                 )
             );
         }
