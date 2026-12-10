@@ -15,7 +15,7 @@ void RerunViewer::init(int argc, char** argv) {
     switch (m_options.mode) {
         case RerunMode::Connect:
             std::cout << "Connecting to Rerun viewer at: " << m_options.connect_addr << std::endl;
-            rec.connect_grpc(m_options.connect_addr).exit_on_failure();
+            rec.connect_grpc("rerun+http://" + m_options.connect_addr + "/proxy").exit_on_failure();
             break;
         case RerunMode::Save:
             std::cout << "Recording to Rerun file: " << m_options.save_path << std::endl;
