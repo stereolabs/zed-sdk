@@ -57,7 +57,7 @@ void RerunViewer::updateLidar(const std::string& id, sl::Mat& point_cloud, sl::M
     int64_t ts_ns = point_cloud.timestamp.getNanoseconds();
     if (ts_ns == 0) {
         std::cout << "[RerunViewer] Warning: No timestamp in point_cloud for lidar " << id << ", using wall clock" << std::endl;
-        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     }
 
     // 1. Log Point Cloud
@@ -83,7 +83,7 @@ void RerunViewer::updateLidar(const std::string& id, sl::Mat& point_cloud, sl::M
         uint8_t b = (color_uint >> 16) & 0xFF;
         buf.colors.push_back({r, g, b, 255});
     }
-    rec.set_time_duration_nanos("timestamp", ts_ns);
+    rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
     rec.log(prefix + "/points", rerun::Points3D(buf.positions).with_colors(buf.colors));
 
     // 2. Log Intensity Image
@@ -117,7 +117,7 @@ void RerunViewer::updateLidar(const std::string& id, sl::Mat& point_cloud, sl::M
         }
     }
 
-    rec.set_time_duration_nanos("timestamp", ts_ns);
+    rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
     rec.log(
         prefix + "/image",
         rerun::Image(
@@ -137,7 +137,7 @@ void RerunViewer::updateZed(const std::string& id, sl::Mat& image, sl::Mat* poin
     int64_t ts_ns = image.timestamp.getNanoseconds();
     if (ts_ns == 0) {
         std::cout << "[RerunViewer] Warning: No timestamp in image for zed " << id << ", using wall clock" << std::endl;
-        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     }
 
     // Image
@@ -155,7 +155,7 @@ void RerunViewer::updateZed(const std::string& id, sl::Mat& image, sl::Mat* poin
                     image.getWidth() * 4
                 );
             }
-            rec.set_time_duration_nanos("timestamp", ts_ns);
+            rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
             rec.log(
                 prefix + "/image",
                 rerun::Image(
@@ -178,7 +178,7 @@ void RerunViewer::updateZed(const std::string& id, sl::Mat& image, sl::Mat* poin
                     row_dst[c * 4 + 3] = 255;                // A
                 }
             }
-            rec.set_time_duration_nanos("timestamp", ts_ns);
+            rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
             rec.log(
                 prefix + "/image",
                 rerun::Image(
@@ -214,7 +214,7 @@ void RerunViewer::updateZed(const std::string& id, sl::Mat& image, sl::Mat* poin
                 buf.colors.push_back({b, g, r, 255});
             }
         }
-        rec.set_time_duration_nanos("timestamp", ts_ns);
+        rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
         rec.log(prefix + "/points", rerun::Points3D(buf.positions).with_colors(buf.colors));
     }
 }
@@ -228,7 +228,7 @@ void RerunViewer::updateZedOne(const std::string& id, sl::Mat& image) {
     int64_t ts_ns = image.timestamp.getNanoseconds();
     if (ts_ns == 0) {
         std::cout << "[RerunViewer] Warning: No timestamp in image for zedone " << id << ", using wall clock" << std::endl;
-        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     }
 
     if (image.getWidth() > 0) {
@@ -245,7 +245,7 @@ void RerunViewer::updateZedOne(const std::string& id, sl::Mat& image) {
                     image.getWidth() * 4
                 );
             }
-            rec.set_time_duration_nanos("timestamp", ts_ns);
+            rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
             rec.log(
                 prefix + "/image",
                 rerun::Image(
@@ -268,7 +268,7 @@ void RerunViewer::updateZedOne(const std::string& id, sl::Mat& image) {
                     row_dst[c * 4 + 3] = 255;                // A
                 }
             }
-            rec.set_time_duration_nanos("timestamp", ts_ns);
+            rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
             rec.log(
                 prefix + "/image",
                 rerun::Image(
@@ -294,7 +294,7 @@ void RerunViewer::updateZedObjects(
     int64_t ts_ns = timestamp.getNanoseconds();
     if (ts_ns == 0) {
         std::cout << "[RerunViewer] Warning: No timestamp provided for zed objects " << id << ", using wall clock" << std::endl;
-        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     }
 
     std::vector<rerun::Position3D> centers;
@@ -362,7 +362,7 @@ void RerunViewer::updateZedObjects(
     }
 
     if (!centers.empty()) {
-        rec.set_time_duration_nanos("timestamp", ts_ns);
+        rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
         rec.log(prefix, rerun::Boxes3D::from_centers_and_half_sizes(centers, half_sizes).with_colors(colors).with_labels(labels));
     }
 }
@@ -374,7 +374,7 @@ void RerunViewer::updateZedBodies(const std::string& id, const sl::Bodies& bodie
     // Use sensor timestamp if available, otherwise fall back to wall clock
     int64_t ts_ns = timestamp.getNanoseconds();
     if (ts_ns == 0) {
-        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        ts_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     }
 
     // Body 38 bone connections
@@ -482,7 +482,7 @@ void RerunViewer::updateZedBodies(const std::string& id, const sl::Bodies& bodie
         }
     }
 
-    rec.set_time_duration_nanos("timestamp", ts_ns);
+    rec.set_time_timestamp_nanos_since_epoch("timestamp", ts_ns);
     if (!joint_positions.empty()) {
         rec.log(prefix + "/joints", rerun::Points3D(joint_positions).with_colors(joint_colors).with_radii({0.03f}));
     }
