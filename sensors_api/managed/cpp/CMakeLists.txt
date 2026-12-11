@@ -19,7 +19,7 @@ if(WITH_RERUN)
     message(STATUS "Downloading Rerun SDK via FetchContent...")
     include(FetchContent)
     
-    set(RERUN_SDK_URL "https://github.com/rerun-io/rerun/releases/download/0.28.2/rerun_cpp_sdk.zip")
+    set(RERUN_SDK_URL "https://github.com/rerun-io/rerun/releases/download/0.46.0/rerun_cpp_sdk.zip")
     
     # CMake 3.24+ supports DOWNLOAD_EXTRACT_TIMESTAMP
     if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.24")
